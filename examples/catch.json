@@ -1,0 +1,198 @@
+[
+  {
+    "type": "say",
+    "text": "演示三「接球小游戏」：先给小猫加左右移动。"
+  },
+  {
+    "type": "variable",
+    "name": "分数"
+  },
+  {
+    "block": "event_whenflagclicked",
+    "as": "cflag",
+    "label": "当绿旗被点击"
+  },
+  {
+    "block": "data_setvariableto",
+    "as": "setv",
+    "after": "cflag",
+    "label": "把「分数」设为 0",
+    "fields": {
+      "VARIABLE": "分数"
+    },
+    "inputs": {
+      "VALUE": 0
+    }
+  },
+  {
+    "block": "control_forever",
+    "as": "cforever",
+    "after": "setv",
+    "label": "重复执行（一直）"
+  },
+  {
+    "block": "control_if",
+    "as": "cifR",
+    "inside": "cforever",
+    "label": "如果按下右方向键",
+    "condLabel": "按下右方向键？",
+    "cond": {
+      "opcode": "sensing_keypressed",
+      "inputs": {
+        "KEY_OPTION": "right arrow"
+      }
+    }
+  },
+  {
+    "block": "motion_changexby",
+    "as": "cxr",
+    "inside": "cifR",
+    "label": "x 增加 10",
+    "inputs": {
+      "DX": 10
+    }
+  },
+  {
+    "block": "control_if",
+    "as": "cifL",
+    "after": "cifR",
+    "label": "如果按下左方向键",
+    "condLabel": "按下左方向键？",
+    "cond": {
+      "opcode": "sensing_keypressed",
+      "inputs": {
+        "KEY_OPTION": "left arrow"
+      }
+    }
+  },
+  {
+    "block": "motion_changexby",
+    "as": "cxl",
+    "inside": "cifL",
+    "label": "x 增加 -10",
+    "inputs": {
+      "DX": -10
+    }
+  },
+  {
+    "type": "addSprite",
+    "sprite": "ball"
+  },
+  {
+    "type": "say",
+    "text": "现在给小球写下落、被接住的程序。"
+  },
+  {
+    "block": "event_whenflagclicked",
+    "as": "bflag",
+    "label": "当绿旗被点击"
+  },
+  {
+    "block": "motion_gotoxy",
+    "as": "bgo",
+    "after": "bflag",
+    "label": "移到上方随机位置",
+    "inputs": {
+      "X": {
+        "random": [
+          -200,
+          200
+        ]
+      },
+      "Y": 170
+    }
+  },
+  {
+    "block": "control_forever",
+    "as": "bforever",
+    "after": "bgo",
+    "label": "重复执行（一直）"
+  },
+  {
+    "block": "motion_changeyby",
+    "as": "bfall",
+    "inside": "bforever",
+    "label": "y 减少 5（下落）",
+    "inputs": {
+      "DY": -5
+    }
+  },
+  {
+    "block": "control_if",
+    "as": "bifCatch",
+    "after": "bfall",
+    "label": "如果碰到小猫",
+    "condLabel": "碰到小猫？",
+    "cond": {
+      "opcode": "sensing_touchingobject",
+      "inputs": {
+        "TOUCHINGOBJECTMENU": "$cat"
+      }
+    }
+  },
+  {
+    "block": "data_changevariableby",
+    "as": "bscore",
+    "inside": "bifCatch",
+    "label": "分数增加 1",
+    "fields": {
+      "VARIABLE": "分数"
+    },
+    "inputs": {
+      "VALUE": 1
+    }
+  },
+  {
+    "block": "motion_gotoxy",
+    "as": "bgo2",
+    "after": "bscore",
+    "label": "回到上方",
+    "inputs": {
+      "X": {
+        "random": [
+          -200,
+          200
+        ]
+      },
+      "Y": 170
+    }
+  },
+  {
+    "block": "control_if",
+    "as": "bifMiss",
+    "after": "bifCatch",
+    "label": "如果掉到最下面",
+    "condLabel": "y 小于 -170？",
+    "cond": {
+      "opcode": "operator_lt",
+      "inputs": {
+        "OPERAND1": {
+          "block": "sensing_yposition"
+        },
+        "OPERAND2": -170
+      }
+    }
+  },
+  {
+    "block": "motion_gotoxy",
+    "as": "bgo3",
+    "inside": "bifMiss",
+    "label": "回到上方",
+    "inputs": {
+      "X": {
+        "random": [
+          -200,
+          200
+        ]
+      },
+      "Y": 170
+    }
+  },
+  {
+    "type": "say",
+    "text": "搭好了！运行后用左右方向键移动小猫接球。"
+  },
+  {
+    "type": "run"
+  }
+]

@@ -1,0 +1,60 @@
+[
+  {
+    "type": "say",
+    "text": "演示一「猫咪散步」：先拖出绿旗积木当开头。"
+  },
+  {
+    "block": "event_whenflagclicked",
+    "as": "flag",
+    "label": "当绿旗被点击"
+  },
+  {
+    "block": "looks_sayforsecs",
+    "as": "say1",
+    "after": "flag",
+    "label": "说 你好！2 秒",
+    "inputs": {
+      "MESSAGE": "你好！我是小奶蛙",
+      "SECS": 2
+    }
+  },
+  {
+    "block": "control_repeat",
+    "as": "rep",
+    "after": "say1",
+    "label": "重复执行 10 次",
+    "inputs": {
+      "TIMES": 10
+    }
+  },
+  {
+    "block": "motion_movesteps",
+    "as": "mv",
+    "inside": "rep",
+    "label": "移动 10 步",
+    "inputs": {
+      "STEPS": 10
+    }
+  },
+  {
+    "block": "control_wait",
+    "as": "w",
+    "after": "mv",
+    "label": "等待 0.1 秒",
+    "inputs": {
+      "DURATION": 0.1
+    }
+  },
+  {
+    "block": "looks_say",
+    "as": "done",
+    "after": "rep",
+    "label": "说 散步完成！",
+    "inputs": {
+      "MESSAGE": "散步完成！"
+    }
+  },
+  {
+    "type": "run"
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "type": "extension",
+    "id": "pen"
+  },
+  {
+    "type": "say",
+    "text": "演示二「画个正方形」：给小猫装上画笔。"
+  },
+  {
+    "block": "event_whenflagclicked",
+    "as": "flag",
+    "label": "当绿旗被点击"
+  },
+  {
+    "block": "pen_clear",
+    "as": "clr",
+    "after": "flag",
+    "label": "全部擦除"
+  },
+  {
+    "block": "pen_setPenSizeTo",
+    "as": "size",
+    "after": "clr",
+    "label": "笔的粗细设为 5",
+    "inputs": {
+      "SIZE": 5
+    }
+  },
+  {
+    "block": "pen_penDown",
+    "as": "down",
+    "after": "size",
+    "label": "落笔"
+  },
+  {
+    "block": "control_repeat",
+    "as": "rep",
+    "after": "down",
+    "label": "重复执行 4 次",
+    "inputs": {
+      "TIMES": 4
+    }
+  },
+  {
+    "block": "motion_movesteps",
+    "as": "mv",
+    "inside": "rep",
+    "label": "移动 100 步",
+    "inputs": {
+      "STEPS": 100
+    }
+  },
+  {
+    "block": "motion_turnright",
+    "as": "turn",
+    "after": "mv",
+    "label": "右转 90 度",
+    "inputs": {
+      "DEGREES": 90
+    }
+  },
+  {
+    "block": "pen_penUp",
+    "as": "up",
+    "after": "rep",
+    "label": "抬笔"
+  },
+  {
+    "block": "looks_say",
+    "as": "done",
+    "after": "up",
+    "label": "说 正方形画好啦！",
+    "inputs": {
+      "MESSAGE": "正方形画好啦！"
+    }
+  },
+  {
+    "type": "run"
+  }
+]
